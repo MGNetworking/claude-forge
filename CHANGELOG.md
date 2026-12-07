@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.0](https://github.com/MGNetworking/claude-forge/compare/v0.13.0...v0.14.0) (2026-12-07)
+
+
+### Features
+
+* le correcteur répare une CI rouge (0.14) ([b8959d2](https://github.com/MGNetworking/claude-forge/commit/b8959d209951f25de7ef185cc0aa22e788cf8043))
+* le correcteur répare une CI rouge, limite reparations_ci ([c5eb9ab](https://github.com/MGNetworking/claude-forge/commit/c5eb9abe4bd133e63a878f9ed0ad738bed022ce3))
+
 ## [0.13.0](https://github.com/MGNetworking/claude-forge/compare/v0.12.0...v0.13.0) (2026-12-07)
 
 
