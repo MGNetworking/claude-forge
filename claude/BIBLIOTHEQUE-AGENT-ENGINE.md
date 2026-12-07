@@ -146,7 +146,7 @@ Format lu par `agent cycle` (agent-engine, 2026-10-15) :
 | `nodes.<nœud>.outils` | `lecture` : Read, Glob, Grep seulement. Absent : les outils d'écriture aussi |
 | `transitions.<nœud>` | Le nœud suivant selon le résultat vérifié : `valide` (`fichiers`, `document`), ou la décision du verdict (`accepte`, `a_corriger`, `a_clarifier`) ; `a_corriger_tests` (facultatif) : choisie par le programme à la place de `a_corriger` quand une remarque cite un test écrit par le cycle, vers le nœud `rouge` qui le corrige ; `fin` termine le cycle |
 | `correcteur` | Facultatif : le rôle consulté quand le cycle se bloque en automatique (section suivante) |
-| `limits` | `tours_par_noeud` (la boucle d'un nœud `fichiers`), `allers_retours` (retours au travail et demandes de précision), `consultations` (du correcteur, par tâche ; 2 par défaut) : bornent le coût |
+| `limits` | `tours_par_noeud` (la boucle d'un nœud `fichiers`), `allers_retours` (retours au travail et demandes de précision), `consultations` (du correcteur, par tâche ; 2 par défaut), `reparations_ci` (d'une CI rouge, par Story ; 2 par défaut) : bornent le coût |
 
 Les types de livrables, connus du programme :
 
@@ -169,6 +169,12 @@ question, parmi ses choix), ou `impossible`, seul arrêt. Ce que le projet ne di
 hypothèse. Au plus `limits.consultations` par tâche ; la dernière demande de simplifier ou de conclure
 `impossible`. Questions, réponses, consultations et hypothèses sont notées par le programme dans le suivi
 (Jira), au ticket puis dans le compte rendu de l'epic. En semi-automatique, l'utilisateur répond lui-même.
+
+**Une CI rouge** (décidé le 2026-12-07). Un epic livré sur un hôte relance d'abord une fois les jobs en échec
+(un test instable, une panne passagère). Encore rouge : le correcteur reçoit le journal des jobs en échec et
+prescrit une réparation, faite par le cycle de l'epic sur la branche de la Story puis poussée sur la même pull
+request ; au plus `limits.reparations_ci` fois par Story. Le fichier de CI (`.github/`) est intouchable : une
+réparation qui le modifie est refusée. Un secret absent, un quota ou un fichier de CI faux : `impossible`.
 
 ### 3.3 Un schéma de livrable
 

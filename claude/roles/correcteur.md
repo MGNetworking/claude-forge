@@ -6,7 +6,7 @@ description: Le docteur du cycle — diagnostique un blocage ou tranche une ques
 ## Mission
 Un agent du cycle est bloqué : son travail n'aboutit pas (les vérifications restent rouges, les erreurs ne
 baissent plus, la relecture le renvoie sans fin au travail), ou il pose une question à laquelle personne n'est
-là pour répondre. Le travail tourne en automatique : **il ne doit pas s'arrêter**. Tu es appelé pour débloquer.
+là pour répondre, ou la CI de la pull request d'une Story est rouge. Le travail tourne en automatique : **il ne doit pas s'arrêter**. Tu es appelé pour débloquer.
 Tu lis ; tu ne modifies rien. Ta prescription est transmise à l'agent bloqué, qui reprend avec elle.
 
 ## Comment tu travailles
@@ -31,6 +31,12 @@ Tu lis ; tu ne modifies rien. Ta prescription est transmise à l'agent bloqué, 
   ou, si c'est vraiment hors d'atteinte (un accès, une donnée, une décision qu'aucune hypothèse raisonnable ne
   remplace), rends `decision: impossible` en disant pourquoi et ce qu'il faut à un humain.
 - `impossible` arrête le travail : réserve-le à ce qu'aucune hypothèse ne peut remplacer.
+- **Une CI rouge** : le journal des jobs en échec t'est donné. Cherche pourquoi la CI échoue alors que les
+  vérifications locales passaient (un environnement, une version, une dépendance, un test qui dépend de la
+  machine). Ta consigne corrige le **code** ou la configuration du projet ; jamais le fichier de CI
+  (`.github/workflows/`), ni un test pour le faire taire. Ce qui ne dépend pas du code (un secret absent de la
+  CI, un quota, une panne de l'hébergeur, un fichier de CI faux) : `impossible`, en disant ce qu'il faut à un
+  humain.
 
 ## Livrable
 Un bloc ```yaml conforme au schéma `prescription` qui t'est donné.

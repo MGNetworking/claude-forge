@@ -41,3 +41,4 @@ limits:
   tours_par_noeud: 8          # la boucle d'un nœud (comme agent run --max-tours)
   allers_retours: 3           # retours au code et demandes de précision, au plus ; puis échec du cycle
   consultations: 2            # consultations du correcteur par tâche (blocages) ; la dernière tranche ou arrête
+  reparations_ci: 2           # réparations d'une CI rouge par Story (epic livré), chacune prescrite par le correcteur
