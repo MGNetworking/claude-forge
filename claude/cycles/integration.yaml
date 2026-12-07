@@ -1,0 +1,24 @@
+# Cycle « integration » : les tests d'intégration d'une Story, sa dernière tâche (`nature: integration` du contrat
+# de tâches). Ils font travailler ensemble des tâches déjà faites : ils passent souvent dès qu'ils sont écrits, donc
+# pas de nœud `rouge` (il les refuserait). agent-engine le prend à la place du cycle par défaut quand celui-ci écrit
+# des tests rouges d'avance ; un cycle sans nœud `rouge` (infrastructure) reste le cycle de la tâche.
+name: integration
+description: Écrire les tests d'intégration de la Story, corriger ce qu'ils révèlent, relire
+start: code
+
+nodes:
+  code:
+    role: coder
+    livrable: fichiers        # profil vert (done, puis final), projet modifié, tests existants intacts
+  relecture:
+    role: reviewer
+    livrable: verdict         # accepte | a_corriger | a_clarifier ; juge aussi si les tests couvrent la Story
+    outils: lecture           # de bout en bout
+
+transitions:
+  code: { valide: relecture }
+  relecture: { accepte: fin, a_corriger: code, a_clarifier: code }
+
+limits:
+  tours_par_noeud: 8
+  allers_retours: 3
