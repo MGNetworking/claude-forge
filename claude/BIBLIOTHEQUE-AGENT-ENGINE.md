@@ -176,6 +176,11 @@ prescrit une réparation, faite par le cycle de l'epic sur la branche de la Stor
 request ; au plus `limits.reparations_ci` fois par Story. Le fichier de CI (`.github/`) est intouchable : une
 réparation qui le modifie est refusée. Un secret absent, un quota ou un fichier de CI faux : `impossible`.
 
+**Un projet rouge au départ** (décidé le 2026-12-07). Ses vérifications échouent avant le travail : en automatique,
+le correcteur les lit et prescrit, le rôle du premier nœud `fichiers` du cycle répare (tests protégés), puis la
+tâche commence. Une fois par tâche, comptée dans `limits.consultations`. Un service absent, un secret ou un outil
+de la machine : `impossible`.
+
 ### 3.3 Un schéma de livrable
 
 Un fichier JSON Schema écrit en YAML. Il décrit la **forme** d'un livrable structuré ; le programme y ajoute
