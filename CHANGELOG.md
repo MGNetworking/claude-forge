@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.0](https://github.com/MGNetworking/claude-forge/compare/v0.11.0...v0.12.0) (2026-12-07)
+
+
+### Features
+
+* cycle integration (tests d'integration d'une Story, sans noeud rouge) ([85d41a2](https://github.com/MGNetworking/claude-forge/commit/85d41a23624b3a904b30814693be94ea495212fd))
+* cycle integration pour les tests d'intégration d'une Story ([4b5f33d](https://github.com/MGNetworking/claude-forge/commit/4b5f33da90ca9b5c2fe420f813280302800027fa))
+
+
+### Documentation
+
+* feuille de route a jour, evolutions de l'etude Claude Code ([2c07748](https://github.com/MGNetworking/claude-forge/commit/2c07748c05e8407ceef05fee62c8f007096a2711))
+
 ## [0.11.0](https://github.com/MGNetworking/claude-forge/compare/v0.10.1...v0.11.0) (2026-11-22)
 
 
