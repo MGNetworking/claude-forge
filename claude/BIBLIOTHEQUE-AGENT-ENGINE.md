@@ -82,25 +82,28 @@ claude/                     le plugin « forge »
 │   ├── relecteur.md        rend un verdict sur un article     (exemple hors code)
 │   ├── concepteur-infra.md rend le plan d'une tâche d'infrastructure déclarative (Ansible), sans rien modifier
 │   ├── auteur-infra.md     écrit les rôles, playbooks et contrôles jusqu'à ce que les vérifications passent
-│   └── relecteur-infra.md  rend un verdict sur un changement d'infrastructure (besoin, preuve, sécurité)
+│   ├── relecteur-infra.md  rend un verdict sur un changement d'infrastructure (besoin, preuve, sécurité)
+│   └── correcteur.md       le docteur du cycle : diagnostique un blocage ou tranche une question, prescrit
+│                           la solution la plus probable, sans rien modifier
 ├── cycles/                 L'ENCHAÎNEMENT des nœuds
 │   ├── developpement.yaml  architect → tester → coder → reviewer (a_corriger, a_clarifier → coder ;
-│   │                       a_corriger_tests → tester)
+│   │                       a_corriger_tests → tester) ; correcteur
 │   ├── article.yaml        redacteur → relecteur (a_corriger, a_clarifier → redacteur)
 │   ├── integration.yaml    coder → reviewer : les tests d'intégration d'une Story (sa dernière tâche,
 │   │                       `nature: integration`), sans nœud de tests rouges ; pris à la place de
-│   │                       `developpement` pour cette tâche
+│   │                       `developpement` pour cette tâche ; correcteur
 │   └── infrastructure.yaml concepteur-infra → auteur-infra → relecteur-infra (a_corriger, a_clarifier →
 │                           auteur-infra) ; pas de nœud de tests : les contrôles du projet, protégés par son
 │                           profil (`test_files`), en tiennent lieu, et le `final` du profil joue l'installation
-│                           complète sur une machine vierge
+│                           complète sur une machine vierge ; correcteur
 ├── agent-skills/           CE QUE l'agent peut charger à la demande : une skill par dossier (SKILL.md), listée
 │                           dans l'en-tête des rôles qui y ont droit ; à part de skills/, que Claude Code
 │                           charge dans les sessions de l'utilisateur (aucune encore : écrite à la première
 │                           erreur répétée d'un agent)
 ├── schemas/                LA FORME des livrables structurés (JSON Schema écrit en YAML)
 │   ├── plan.yaml           livrable de l'architect
-│   └── verdict.yaml        livrable du reviewer et du relecteur
+│   ├── verdict.yaml        livrable du reviewer et du relecteur
+│   └── prescription.yaml   livrable du correcteur
 └── BIBLIOTHEQUE-AGENT-ENGINE.md   ce document
 ```
 
@@ -142,7 +145,8 @@ Format lu par `agent cycle` (agent-engine, 2026-10-15) :
 | `nodes.<nœud>.schema` | Le schéma de `schemas/` : obligatoire pour `document` ; `verdict` par défaut pour un livrable `verdict` |
 | `nodes.<nœud>.outils` | `lecture` : Read, Glob, Grep seulement. Absent : les outils d'écriture aussi |
 | `transitions.<nœud>` | Le nœud suivant selon le résultat vérifié : `valide` (`fichiers`, `document`), ou la décision du verdict (`accepte`, `a_corriger`, `a_clarifier`) ; `a_corriger_tests` (facultatif) : choisie par le programme à la place de `a_corriger` quand une remarque cite un test écrit par le cycle, vers le nœud `rouge` qui le corrige ; `fin` termine le cycle |
-| `limits` | `tours_par_noeud` (la boucle d'un nœud `fichiers`), `allers_retours` (retours au travail et demandes de précision) : bornent le coût |
+| `correcteur` | Facultatif : le rôle consulté quand le cycle se bloque en automatique (section suivante) |
+| `limits` | `tours_par_noeud` (la boucle d'un nœud `fichiers`), `allers_retours` (retours au travail et demandes de précision), `consultations` (du correcteur, par tâche ; 2 par défaut) : bornent le coût |
 
 Les types de livrables, connus du programme :
 
@@ -155,6 +159,16 @@ Les types de livrables, connus du programme :
 
 Les décisions d'un verdict : `accepte` (suite du cycle), `a_corriger` (retour au travail avec les remarques),
 `a_clarifier` (les questions sont posées à l'utilisateur, puis retour au travail avec ses réponses).
+
+**Le correcteur** (décidé le 2026-12-07). En automatique, personne n'est là : un travail bloqué ne doit pas
+s'arrêter. Un cycle qui déclare `correcteur` le consulte quand un nœud `fichiers` ou `rouge` n'aboutit pas
+(sauf un projet déjà en échec au départ), quand les allers-retours sont épuisés sur un renvoi au travail, et
+pour les questions d'un `document` ou d'un `verdict`. Il lit la tâche, le projet et le blocage, et rend une
+`prescription` : `poursuivre` avec une consigne (le nœud bloqué reprend avec elle) ou des réponses (une par
+question, parmi ses choix), ou `impossible`, seul arrêt. Ce que le projet ne dit pas, il le tranche par une
+hypothèse. Au plus `limits.consultations` par tâche ; la dernière demande de simplifier ou de conclure
+`impossible`. Questions, réponses, consultations et hypothèses sont notées par le programme dans le suivi
+(Jira), au ticket puis dans le compte rendu de l'epic. En semi-automatique, l'utilisateur répond lui-même.
 
 ### 3.3 Un schéma de livrable
 
@@ -172,7 +186,8 @@ ses contrôles propres (cohérence avec le dépôt, remarques qui citent le diff
 5. **Le besoin appartient à l'utilisateur.** Un agent qui hésite sur le sens de la tâche pose une question ;
    il ne devine pas.
 3. **Le contrat appartient au programme.** Un rôle précise des consignes ; il ne change pas ce qui est vérifié.
-4. **Tout est borné.** Tours par nœud et allers-retours : un cycle qui n'aboutit pas s'arrête en échec.
+4. **Tout est borné.** Tours par nœud, allers-retours et consultations du correcteur : un cycle qui
+   n'aboutit pas s'arrête en échec.
 
 ---
 

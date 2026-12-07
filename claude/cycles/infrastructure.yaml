@@ -8,6 +8,12 @@ name: infrastructure
 description: Concevoir, écrire les rôles et leurs contrôles, relire
 start: conception
 
+# Le docteur du cycle (automatique seulement) : appelé quand un nœud n'aboutit pas, quand la relecture renvoie
+# sans fin au travail, ou pour trancher une question à laquelle personne n'est là pour répondre ; sa
+# prescription est transmise à l'agent bloqué, qui reprend avec elle. Un modèle plus fort que les autres
+# rôles (`modeles.correcteur` dans agent.yaml).
+correcteur: correcteur
+
 nodes:
   conception:
     role: concepteur-infra
@@ -30,3 +36,4 @@ transitions:
 limits:
   tours_par_noeud: 8
   allers_retours: 3           # chaque retour peut relancer le passage vierge (de 15 à 30 minutes)
+  consultations: 2            # consultations du correcteur par tâche (blocages) ; la dernière tranche ou arrête

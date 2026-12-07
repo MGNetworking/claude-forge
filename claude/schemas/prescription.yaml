@@ -1,0 +1,42 @@
+# Schéma du livrable « prescription » (rôle correcteur), au format JSON Schema écrit en YAML.
+# Le programme (agent-engine) valide la FORME avec ce schéma, puis :
+#   - appelé pour des questions : une réponse par question, dans l'ordre, chacune l'un de ses choix ;
+#   - `poursuivre` porte une `consigne` ; `impossible` dit pourquoi dans `diagnostic`.
+# La prescription est transmise à l'agent bloqué, qui reprend avec elle ; tout est noté dans le suivi.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: prescription
+type: object
+additionalProperties: false
+required: [decision, diagnostic]
+properties:
+  decision:
+    description: poursuivre (le travail reprend avec la prescription) ou impossible (il s'arrête).
+    enum: [poursuivre, impossible]
+  diagnostic:
+    description: La cause du blocage, en mots simples ; pour `impossible`, pourquoi et ce qu'il faut à un humain.
+    type: string
+    minLength: 1
+  solution:
+    description: La solution retenue, la plus probable au regard des objectifs du projet.
+    type: string
+  consigne:
+    description: Ce que l'agent bloqué doit faire, assez précis pour être suivi sans toi.
+    type: string
+  hypotheses:
+    description: Ce que le projet ne dit pas et que tu as tranché, chacun avec ce qui le justifie.
+    type: array
+    items: { type: string, minLength: 1 }
+  reponses:
+    description: Appelé pour des questions — une réponse par question, dans l'ordre des questions.
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [question, reponse, raison]
+      properties:
+        question: { type: string, minLength: 1 }
+        reponse:
+          description: Le texte exact de l'un des choix de la question.
+          type: string
+          minLength: 1
+        raison: { type: string, minLength: 1 }
