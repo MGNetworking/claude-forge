@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.0](https://github.com/MGNetworking/claude-forge/compare/v0.12.0...v0.13.0) (2026-12-07)
+
+
+### Features
+
+* correcteur (forge 0.13) ([31906cd](https://github.com/MGNetworking/claude-forge/commit/31906cd80d605d3767e412025ab83a2425243af4))
+* rôle correcteur, schéma prescription et cycles qui le consultent ([6949468](https://github.com/MGNetworking/claude-forge/commit/6949468d90c4afe534844530e3dccb415a605ba8))
+
 ## [0.12.0](https://github.com/MGNetworking/claude-forge/compare/v0.11.0...v0.12.0) (2026-12-07)
 
 
