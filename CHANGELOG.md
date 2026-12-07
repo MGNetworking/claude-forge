@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.15.0](https://github.com/MGNetworking/claude-forge/compare/v0.14.0...v0.15.0) (2026-12-07)
+
+
+### Features
+
+* le correcteur fait réparer un projet rouge au départ ([f00deeb](https://github.com/MGNetworking/claude-forge/commit/f00deeb450512b309f274fd711b0c25694d252ea))
+* le correcteur fait réparer un projet rouge au départ (0.15) ([30b268f](https://github.com/MGNetworking/claude-forge/commit/30b268f77c701cc1c2af2fc45d24e9c0cbf4eb66))
+
+
+### Documentation
+
+* feuille de route, CI rouge publiée en 0.14 ([ff48f7a](https://github.com/MGNetworking/claude-forge/commit/ff48f7a0d2152c4cd8a359668c4417eca7388544))
+
 ## [0.14.0](https://github.com/MGNetworking/claude-forge/compare/v0.13.0...v0.14.0) (2026-12-07)
 
 
