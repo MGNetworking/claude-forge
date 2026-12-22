@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.16.0](https://github.com/MGNetworking/claude-forge/compare/v0.15.0...v0.16.0) (2026-12-22)
+
+
+### Features
+
+* le livreur résout les conflits de fusion (0.16) ([68c0248](https://github.com/MGNetworking/claude-forge/commit/68c02480ff9d4500feba70f8fff3eeef79a6659a))
+* **livreur:** résoudre un conflit de fusion par ses outils ([fd0c95a](https://github.com/MGNetworking/claude-forge/commit/fd0c95ad92e3c9c1f174e669326301c47bc02793))
+
+
+### Documentation
+
+* feuille de route, projet rouge au départ publié en 0.15 ([1abae97](https://github.com/MGNetworking/claude-forge/commit/1abae973af56d139aff37afdfd061b11663561a3))
+* feuille de route, renvoi à D6 retiré, plugins Bruniaux plus tard ([e3eece6](https://github.com/MGNetworking/claude-forge/commit/e3eece6b3464cc1f56e47f57aaa0fd6818e15488))
+
 ## [0.15.0](https://github.com/MGNetworking/claude-forge/compare/v0.14.0...v0.15.0) (2026-12-07)
 
 
