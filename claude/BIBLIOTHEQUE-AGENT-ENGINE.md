@@ -92,10 +92,13 @@ claude/                     le plugin « forge »
 │   ├── integration.yaml    coder → reviewer : les tests d'intégration d'une Story (sa dernière tâche,
 │   │                       `nature: integration`), sans nœud de tests rouges ; pris à la place de
 │   │                       `developpement` pour cette tâche ; correcteur
-│   └── infrastructure.yaml concepteur-infra → auteur-infra → relecteur-infra (a_corriger, a_clarifier →
-│                           auteur-infra) ; pas de nœud de tests : les contrôles du projet, protégés par son
-│                           profil (`test_files`), en tiennent lieu, et le `final` du profil joue l'installation
-│                           complète sur une machine vierge ; correcteur
+│   ├── infrastructure.yaml concepteur-infra → auteur-infra → relecteur-infra (a_corriger, a_clarifier →
+│   │                       auteur-infra) ; pas de nœud de tests : les contrôles du projet, protégés par son
+│   │                       profil (`test_files`), en tiennent lieu, et le `final` du profil joue l'installation
+│   │                       complète sur une machine vierge ; correcteur
+│   └── infrastructure-court.yaml  auteur-infra → relecteur-infra, sans conception : pour une tâche dont le
+│                           contrat donne déjà les fichiers et les critères ; le `final` du profil peut n'être
+│                           qu'un essai rapide, la preuve complète allant au `final_story` ; correcteur
 ├── agent-skills/           CE QUE l'agent peut charger à la demande : une skill par dossier (SKILL.md), listée
 │                           dans l'en-tête des rôles qui y ont droit ; à part de skills/, que Claude Code
 │                           charge dans les sessions de l'utilisateur (aucune encore : écrite à la première
