@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Purpose
 
-Dépôt personnel publiant le plugin Claude Code `forge` (commandes, skills et bibliothèque agent-engine),
+Dépôt personnel publiant le plugin Claude Code `forge` (commandes et skills pour les sessions de l'utilisateur),
 distribué par le catalogue `claude-forge` que constitue ce dépôt. Voir `README.md`.
 
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — le catalogue `claude-forge`
-- `claude/` — le plugin `forge` : `commands/`, `skills/`, et `roles/`, `cycles/`, `schemas/` lus par
-  agent-engine (voir `claude/BIBLIOTHEQUE-AGENT-ENGINE.md`)
+- `claude/` — le plugin `forge` : `commands/`, `skills/`. Les rôles, cycles, schémas et skills des agents
+  font partie d'agent-engine (`Foundation/briques/agent-engine/src/agent_engine/bibliotheque/`)
 - `install.*` / `uninstall.*` — installent ou retirent le plugin via `claude plugin`
 
 ## Règles

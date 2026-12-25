@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "forge",
-      "description": "Commandes, skills et bibliothèque agent-engine (rôles, cycles, schémas)",
+      "description": "Commandes et skills pour Claude Code",
       "category": "development",
       "source": "./claude"
     }

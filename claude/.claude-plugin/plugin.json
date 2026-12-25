@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "version": "0.16.0",
-  "description": "Commandes, skills et bibliothèque agent-engine (rôles, cycles, schémas)",
+  "description": "Commandes et skills pour Claude Code",
   "author": {
     "name": "Ghalem Maxime"
   }

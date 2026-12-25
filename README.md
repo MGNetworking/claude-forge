@@ -18,17 +18,13 @@ claude-forge/
 │   ├── .claude-plugin/
 │   │   └── plugin.json       ← identité et version du plugin
 │   ├── commands/             ← commandes Claude Code
-│   ├── skills/               ← skills Claude Code (un dossier par skill, avec son SKILL.md)
-│   ├── roles/                ← bibliothèque agent-engine : les rôles
-│   ├── cycles/               ← bibliothèque agent-engine : les cycles
-│   ├── schemas/              ← bibliothèque agent-engine : les schémas de livrables
-│   └── BIBLIOTHEQUE-AGENT-ENGINE.md
+│   └── skills/               ← skills Claude Code (un dossier par skill, avec son SKILL.md)
 ├── install.ps1 / install.sh      ← installe ou met à jour le plugin
 └── uninstall.ps1 / uninstall.sh  ← le retire
 ```
 
-`roles/`, `cycles/` et `schemas/` ne servent pas à Claude Code : ils sont lus par **agent-engine**, dans le
-dossier du plugin installé. Voir [claude/BIBLIOTHEQUE-AGENT-ENGINE.md](claude/BIBLIOTHEQUE-AGENT-ENGINE.md).
+Le plugin ne sert qu'à tes sessions Claude Code. Les rôles, cycles, schémas et skills des agents font partie
+d'agent-engine (`Foundation/briques/agent-engine/src/agent_engine/bibliotheque/`).
 
 ---
 
@@ -125,7 +121,6 @@ Conséquences :
 - Une session déjà ouverte garde la version chargée à son démarrage : ouvrir une **nouvelle session** après
   une mise à jour (« Restart to apply changes »).
 - Un ancien dossier de version n'est plus utilisé ; il peut être supprimé.
-- agent-engine suit la même règle : `claude plugin list --json` renvoie l'`installPath` de la version active.
 - Pour voir la version active :
 
   ```bash
