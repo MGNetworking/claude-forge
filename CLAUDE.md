@@ -24,15 +24,8 @@ distribué par le catalogue `claude-forge` que constitue ce dépôt. Voir `READM
 
 ## Les feuilles de route
 
-Chaque projet a la sienne, dans son `docs/feuille-de-route.md` ; un point qui touche un autre projet renvoie à sa
-feuille de route au lieu d'être recopié. forge sert les briques de Foundation : toutes sont chargées ici.
-
-- claude-forge : @docs/feuille-de-route.md
-- Foundation : @../Foundation/docs/feuille-de-route.md
-- specbook : @../Foundation/briques/specbook/docs/feuille-de-route.md
-- planforge : @../Foundation/briques/planforge/docs/feuille-de-route.md
-- agent-engine : @../Foundation/briques/agent-engine/docs/feuille-de-route.md
-- jira-sync : @../Foundation/briques/jira-sync/docs/feuille-de-route.md
+Celle de claude-forge : @docs/feuille-de-route.md. Foundation et ses briques n'en ont plus depuis le 2026-12-25 :
+ce qui leur reste à faire est dans leur projet Jira, FOUN.
 
 ## Second cerveau
 
